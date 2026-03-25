@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTrack Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-section">
+        <img src="icons/icon48.png" alt="EduTrack Pro" class="logo-icon">
+        <div>
+          <h1 class="logo-title">EduTrack Pro</h1>
+          <p class="logo-subtitle">Assessment Tracker</p>
+        </div>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="popup-nav">
+      <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="nav-tab" data-tab="credentials">🔐 Login</button>
+      <button class="nav-tab" data-tab="notion">📝 Notion</button>
+      <button class="nav-tab" data-tab="settings">⚙️ Settings</button>
+    </nav>
+
+    <!-- Dashboard Tab -->
+    <section class="tab-content active" id="tab-dashboard">
+      <div class="dashboard-stats" id="dashboardStats">
+        <div class="stat-card">
+          <span class="stat-number" id="statTotal">—</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card stat-urgent">
+          <span class="stat-number" id="statUrgent">—</span>
+          <span class="stat-label">Urgent</span>
+        </div>
+        <div class="stat-card stat-upcoming">
+          <span class="stat-number" id="statUpcoming">—</span>
+          <span class="stat-label">Upcoming</span>
+        </div>
+        <div class="stat-card stat-done">
+          <span class="stat-number" id="statDone">—</span>
+          <span class="stat-label">Done</span>
+        </div>
+      </div>
+      <div class="assessment-list" id="assessmentList">
+        <div class="skeleton-wrapper">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+      <div class="last-sync" id="lastSyncInfo">Last sync: never</div>
+    </section>
+
+    <!-- Credentials Tab -->
+    <section class="tab-content" id="tab-credentials">
+      <div class="form-group">
+        <label for="portalUrl">Portal URL</label>
+        <input type="url" id="portalUrl" placeholder="https://erp.aurora.ac.in" value="https://erp.aurora.ac.in">
+      </div>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="passphrase">Encryption Passphrase</label>
+        <input type="password" id="passphrase" placeholder="Used to encrypt your credentials">
+        <small class="help-text">This passphrase encrypts your credentials locally. Remember it!</small>
+      </div>
+      <button class="btn btn-primary" id="saveCredentials">
+        <span class="btn-icon">🔒</span> Save Credentials
+      </button>
+      <div class="message" id="credentialMessage"></div>
+    </section>
+
+    <!-- Notion Tab -->
+    <section class="tab-content" id="tab-notion">
+      <div class="form-group">
+        <label for="notionApiKey">Notion API Key</label>
+        <input type="password" id="notionApiKey" placeholder="secret_...">
+        <small class="help-text">Create an integration at notion.so/my-integrations</small>
+      </div>
+      <div class="form-group">
+        <label for="notionParentPageId">Parent Page ID</label>
+        <input type="text" id="notionParentPageId" placeholder="Page ID where database will be created">
+        <small class="help-text">The 32-character ID from the Notion page URL</small>
+      </div>
+      <div class="form-group">
+        <label for="backendUrl">Backend URL</label>
+        <input type="url" id="backendUrl" placeholder="http://localhost:8000" value="http://localhost:8000">
+      </div>
+      <button class="btn btn-primary" id="saveNotion">
+        <span class="btn-icon">💾</span> Save Notion Settings
+      </button>
+      <div class="message" id="notionMessage"></div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section class="tab-content" id="tab-settings">
+      <div class="form-group">
+        <label for="syncInterval">Auto-Sync Interval</label>
+        <select id="syncInterval">
+          <option value="15">Every 15 minutes</option>
+          <option value="30" selected>Every 30 minutes</option>
+          <option value="60">Every hour</option>
+          <option value="120">Every 2 hours</option>
+          <option value="0">Manual only</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Reminder Triggers</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="reminder24h" checked> 24 hours before
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="reminder2h" checked> 2 hours before
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="reminder30m" checked> 30 minutes before
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="adapterSelect">Portal Adapter</label>
+        <select id="adapterSelect">
+          <option value="aurora" selected>Aurora ERP</option>
+        </select>
+      </div>
+
+      <!-- AI Settings Section -->
+      <div class="settings-divider"></div>
+      <div class="form-group">
+        <label>🧠 AI Provider</label>
+        <select id="aiProvider">
+          <option value="auto">Auto (Groq → Ollama)</option>
+          <option value="groq">Groq Cloud</option>
+          <option value="ollama">Local Ollama</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="groqApiKey">Groq API Key</label>
+        <input type="password" id="groqApiKey" placeholder="gsk_...">
+        <small class="help-text">Get a free key at console.groq.com</small>
+      </div>
+      <div class="form-group">
+        <label for="ollamaUrl">Ollama URL</label>
+        <input type="url" id="ollamaUrl" placeholder="http://localhost:11434" value="http://localhost:11434">
+      </div>
+
+      <button class="btn btn-primary" id="saveSettings">
+        <span class="btn-icon">⚙️</span> Save Settings
+      </button>
+      <div class="message" id="settingsMessage"></div>
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+      <button class="btn btn-action btn-sync" id="syncNow">
+        <span class="btn-icon">🔄</span> Sync Now
+      </button>
+      <button class="btn btn-action btn-notion-sync" id="notionSyncNow">
+        <span class="btn-icon">📤</span> Push to Notion
+      </button>
+    </div>
+
+    <!-- Sync Status -->
+    <div class="sync-status" id="syncStatus">
+      <div class="sync-progress" id="syncProgress"></div>
+      <p class="sync-text" id="syncText"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span>EduTrack Pro v2.0</span>
+      <span class="footer-stats" id="footerStats">0 assessments tracked</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

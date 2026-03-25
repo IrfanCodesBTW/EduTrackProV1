@@ -1,0 +1,33 @@
+# Python / Backend
+backend/__pycache__/
+backend/venv/
+backend/env/
+backend/.env
+backend/.pytest_cache/
+*.py[cod]
+*$py.class
+
+# Node / JS (just in case you add build steps later)
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Extension specific
+*.crx
+*.pem

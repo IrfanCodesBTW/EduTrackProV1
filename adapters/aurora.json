@@ -1,0 +1,72 @@
+{
+  "name": "Aurora ERP",
+  "id": "aurora",
+  "baseUrl": "https://erp.aurora.ac.in",
+
+  "login": {
+    "url": "https://erp.aurora.ac.in/auth/login",
+    "successUrlPattern": "/student/",
+    "selectors": {
+      "username": "input[placeholder='Username'], input[formcontrolname='username'], #mat-input-0",
+      "password": "input[type='password'], input[placeholder='Password'], input[formcontrolname='password'], #mat-input-1",
+      "submit": "button[type='submit'], #kt_login_signin_submit, .login-btn-bg"
+    },
+    "timeoutMs": 15000,
+    "redirectTimeoutMs": 10000
+  },
+
+  "navigation": {
+    "sidebar": {
+      "containerSelector": "nav, [class*='sidebar'], [class*='Sidebar'], aside",
+      "itemSelector": "a, button, [role='menuitem'], li",
+      "targetText": ["Assessments", "Assessment", "assessments"],
+      "waitAfterClickMs": 3000
+    }
+  },
+
+  "scraping": {
+    "tabs": {
+      "containerSelector": "[class*='tab'], [role='tablist'], .MuiTabs-root",
+      "tabSelector": "button, [role='tab'], a",
+      "tabLabels": {
+        "ongoing": ["Ongoing", "ongoing", "ONGOING", "Active"],
+        "all": ["All", "all", "ALL"]
+      },
+      "waitAfterTabClickMs": 2000
+    },
+
+    "table": {
+      "containerSelector": "table, [class*='table'], [class*='Table'], [role='grid']",
+      "headerSelector": "thead tr th, [class*='header'] [class*='cell']",
+      "rowSelector": "tbody tr, [class*='row']:not([class*='header'])",
+      "cellSelector": "td, [class*='cell']"
+    },
+
+    "fields": {
+      "name": { "index": 0, "fallbackSelector": "[class*='name'], [class*='title']" },
+      "type": { "index": 1, "fallbackSelector": "[class*='type']" },
+      "course": { "index": 2, "fallbackSelector": "[class*='course'], [class*='subject']" },
+      "startDate": { "index": 3, "fallbackSelector": "[class*='start']" },
+      "dueDate": { "index": 4, "fallbackSelector": "[class*='due'], [class*='end'], [class*='deadline']" },
+      "publishStatus": { "index": 5, "fallbackSelector": "[class*='publish']" },
+      "submitStatus": { "index": 6, "fallbackSelector": "[class*='submit'], [class*='status']" }
+    },
+
+    "actionLink": {
+      "selector": "a[href], button[class*='action'], button[class*='view']",
+      "hrefAttribute": "href"
+    },
+
+    "pagination": {
+      "nextSelector": "button[class*='next'], [aria-label='next'], [class*='pagination'] button:last-child",
+      "hasMoreIndicator": "[class*='next']:not([disabled])",
+      "scrollContainer": null
+    },
+
+    "retryConfig": {
+      "maxRetries": 3,
+      "retryDelayMs": 2000,
+      "backoffMultiplier": 1.5
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "EduTrack Pro",
+  "version": "2.0.0",
+  "description": "Autonomous college assessment tracker — never miss a deadline again.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://erp.aurora.ac.in/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://erp.aurora.ac.in/*"],
+      "js": [
+        "modules/crypto.js",
+        "modules/adapter-loader.js",
+        "modules/storage.js",
+        "modules/login.js",
+        "modules/navigator.js",
+        "modules/scraper.js",
+        "modules/normalizer.js",
+        "modules/reminders.js",
+        "modules/ai-engine.js",
+        "modules/notion-sync.js",
+        "dashboard/components.js",
+        "modules/dashboard.js",
+        "content.js"
+      ],
+      "css": ["dashboard/dashboard.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["adapters/*.json", "dashboard/*"],
+      "matches": ["https://erp.aurora.ac.in/*"]
+    }
+  ]
+}
